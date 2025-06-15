@@ -1,0 +1,28 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+#issueTrackerURL = ""
+license = "Insert License Here"
+
+[[mods]]
+modId = "fancypipes"
+version = "${version}"
+displayName = "Fancy Pipes"
+authors = "LubieKakao1212, ThePennitentOne"
+description = '''
+Fancy Pipes
+'''
+#logoFile = ""
+
+[[dependencies.fancypipes]]
+modId = "forge"
+mandatory = true
+versionRange = "[47,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.fancypipes]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1,)"
+ordering = "NONE"
+side = "BOTH"
