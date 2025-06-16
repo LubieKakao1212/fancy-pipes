@@ -1,0 +1,4 @@
+{
+  "core": "fancy-pipes:block/pipe2",
+  "variants": [ "fancy-pipes:block/pipe", "fancy-pipes:block/pipe2" ]
+}

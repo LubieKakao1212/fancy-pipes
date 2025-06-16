@@ -15,10 +15,10 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.lubiekakao1212.fabric.ExampleModFabric"
+      "com.lubiekakao1212.fabric.main.FancyPipesFabric"
     ],
     "client": [
-      "com.lubiekakao1212.fabric.client.ExampleModFabricClient"
+      "com.lubiekakao1212.fabric.client.FancyPipesFabricClient"
     ]
   },
   "mixins": [

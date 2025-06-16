@@ -1,0 +1,7 @@
+{
+  "variants" : {
+    "": {
+      "model": "fancy-pipes:pipe/generic2"
+    }
+  }
+}
