@@ -26,7 +26,6 @@ public class PipeModel implements BakedModel {
 
     private final List<List<BakedQuad>[]> variants = new ArrayList<>();
 
-    @SuppressWarnings("unchecked")
     private final List<BakedQuad> core;
 
     private final List<Sprite> variantsSprites;
@@ -34,20 +33,20 @@ public class PipeModel implements BakedModel {
     @SuppressWarnings("unchecked")
     public PipeModel(List<Sprite> variantsSprites, Sprite coreSprite) {
         this.variantsSprites = variantsSprites;
-        for(int i = 0; i<variantsSprites.size(); i++) {
+        for (Sprite sprite : variantsSprites) {
             var segments = new List[6];
-            segments[0] = makeBox(variantsSprites.get(i), 4, 4, 0, 12,12,4,
-                    (byte)0b111100);
-            segments[1] = makeBox(variantsSprites.get(i), 4, 4, 12, 12,12,16,
-                    (byte)0b111100);
-            segments[2] = makeBox(variantsSprites.get(i), 12, 4, 4, 16,12,12,
-                    (byte)0b110011);
-            segments[3] = makeBox(variantsSprites.get(i), 0, 4, 4, 4,12,12,
-                    (byte)0b110011);
-            segments[4] = makeBox(variantsSprites.get(i), 4, 12, 4, 12,16,12,
-                    (byte)0b001111);
-            segments[5] = makeBox(variantsSprites.get(i), 4, 0, 4, 12,4,12,
-                    (byte)0b001111);
+            segments[0] = makeBox(sprite, 4, 4, 0, 12, 12, 4,
+                    (byte) 0b111100);
+            segments[1] = makeBox(sprite, 4, 4, 12, 12, 12, 16,
+                    (byte) 0b111100);
+            segments[2] = makeBox(sprite, 12, 4, 4, 16, 12, 12,
+                    (byte) 0b110011);
+            segments[3] = makeBox(sprite, 0, 4, 4, 4, 12, 12,
+                    (byte) 0b110011);
+            segments[4] = makeBox(sprite, 4, 12, 4, 12, 16, 12,
+                    (byte) 0b001111);
+            segments[5] = makeBox(sprite, 4, 0, 4, 12, 4, 12,
+                    (byte) 0b001111);
             variants.add(segments);
         }
         core = makeBox(coreSprite, 4, 4, 4, 12, 12, 12, (byte)((1 << 7) - 1));
@@ -82,7 +81,8 @@ public class PipeModel implements BakedModel {
             case DOWN -> 5;
         };
         if(variant == -1) {
-            quads.add(core.get(dirIdx));
+            quads.add(core.get(dirIdx * 2));
+            quads.add(core.get(dirIdx * 2 + 1));
         } else {
             //TODO
             var shapes = variants.get(variant);
@@ -107,18 +107,24 @@ public class PipeModel implements BakedModel {
 
         //North Z-
         maybeAddQuad(result, ((sides     ) & 1) != 0, sprite, x1, y1, z1, x2, y2, z1, x1, y1, x2, y2, Direction.NORTH);
+        maybeAddQuad(result, ((sides     ) & 1) != 0, sprite, x1, y1, z1, x2, y2, z1, x1, y1, x2, y2, Direction.SOUTH);
         //South Z+
         maybeAddQuad(result, ((sides >> 1) & 1) != 0, sprite, x1, y1, z2, x2, y2, z2, x1, y1, x2, y2, Direction.SOUTH);
+        maybeAddQuad(result, ((sides >> 1) & 1) != 0, sprite, x1, y1, z2, x2, y2, z2, x1, y1, x2, y2, Direction.NORTH);
 
         //East X+
         maybeAddQuad(result, ((sides >> 2) & 1) != 0, sprite, x2, y1, z1, x2, y2, z2, z1, y1, z2, y2, Direction.EAST);
+        maybeAddQuad(result, ((sides >> 2) & 1) != 0, sprite, x2, y1, z1, x2, y2, z2, z1, y1, z2, y2, Direction.WEST);
         //West X-
         maybeAddQuad(result, ((sides >> 3) & 1) != 0, sprite, x1, y1, z1, x1, y2, z2, z1, y1, z2, y2, Direction.WEST);
+        maybeAddQuad(result, ((sides >> 3) & 1) != 0, sprite, x1, y1, z1, x1, y2, z2, z1, y1, z2, y2, Direction.EAST);
 
         //Up Y+
         maybeAddQuad(result, ((sides >> 4) & 1) != 0, sprite, x1, y2, z1, x2, y2, z2, x1, z1,x2, z2, Direction.UP);
+        maybeAddQuad(result, ((sides >> 4) & 1) != 0, sprite, x1, y2, z1, x2, y2, z2, x1, z1,x2, z2, Direction.DOWN);
         //Down Y-
         maybeAddQuad(result, ((sides >> 5) & 1) != 0, sprite, x1, y1, z1, x2, y1, z2, x1, z1, x2, z2, Direction.DOWN);
+        maybeAddQuad(result, ((sides >> 5) & 1) != 0, sprite, x1, y1, z1, x2, y1, z2, x1, z1, x2, z2, Direction.UP);
         return result;
     }
 
